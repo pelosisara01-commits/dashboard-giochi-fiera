@@ -6,9 +6,6 @@
 <title>Dashboard: giochi in fiera</title>
 <style>
   :root { color-scheme: light; --sfondo: #f4f5f7; --carta: #fff; --testo: #191919; --tenue: #666; --serie: #257de0; --linea: #e4e4e4; }
-  @media (prefers-color-scheme: dark) {
-    :root { color-scheme: dark; --sfondo: #101010; --carta: #191919; --testo: #efefef; --tenue: #9c9c9c; --serie: #338ced; --linea: #333; }
-  }
   * { box-sizing: border-box; }
   body { margin: 0; font: 15px/1.5 system-ui, sans-serif; background: var(--sfondo); color: var(--testo); }
   main { max-width: 1040px; margin: 0 auto; padding: 32px 20px; }
@@ -27,8 +24,6 @@
   .colonna { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
   .colonna i { width: 24px; max-width: 80%; background: var(--serie); border-radius: 4px 4px 0 0; }
   .ore { display: flex; } .ore span { flex: 1; text-align: center; color: var(--tenue); }
-  [data-info]:hover, [data-info]:focus-visible { background: color-mix(in srgb, var(--serie) 10%, transparent); outline: none; }
-  #info { position: fixed; pointer-events: none; background: var(--testo); color: var(--carta); padding: 6px 10px; border-radius: 6px; white-space: pre-line; font-size: 13px; }
   .scorri { overflow-x: auto; }
   table { width: 100%; border-collapse: collapse; } th, td { text-align: right; padding: 8px; border-bottom: 1px solid var(--linea); }
   th:first-child, td:first-child, th:nth-child(2), td:nth-child(2) { text-align: left; }
@@ -46,9 +41,8 @@
   </section>
   <section class="carta scorri"><h2>Dettaglio</h2><table id="tabella"></table></section>
 </main>
-<div id="info" hidden></div>
 <script>
-const DATI = {"classifica_categorie": [{"categoria": "Famiglia", "nome": "Torri di Carta", "partite": 24}, {"categoria": "Cooperativo", "nome": "Codice Nebbia", "partite": 16}, {"categoria": "Bambini", "nome": "Pesca la Volpe", "partite": 15}, {"categoria": "Party", "nome": "Parole in Fuga", "partite": 13}, {"categoria": "Strategia", "nome": "Il Mercante Distratto", "partite": 12}], "per_gioco": [{"nome": "Codice Nebbia", "categoria": "Cooperativo", "giorno": "Domenica", "partite": 7, "giocatori": 29, "minuti": 303, "somma_voti": 33}, {"nome": "Codice Nebbia", "categoria": "Cooperativo", "giorno": "Sabato", "partite": 9, "giocatori": 36, "minuti": 324, "somma_voti": 40}, {"nome": "Draghi in Cucina", "categoria": "Famiglia", "giorno": "Domenica", "partite": 5, "giocatori": 23, "minuti": 161, "somma_voti": 20}, {"nome": "Draghi in Cucina", "categoria": "Famiglia", "giorno": "Sabato", "partite": 13, "giocatori": 59, "minuti": 381, "somma_voti": 55}, {"nome": "Il Mercante Distratto", "categoria": "Strategia", "giorno": "Domenica", "partite": 9, "giocatori": 34, "minuti": 439, "somma_voti": 39}, {"nome": "Il Mercante Distratto", "categoria": "Strategia", "giorno": "Sabato", "partite": 3, "giocatori": 11, "minuti": 156, "somma_voti": 11}, {"nome": "Parole in Fuga", "categoria": "Party", "giorno": "Domenica", "partite": 10, "giocatori": 35, "minuti": 207, "somma_voti": 44}, {"nome": "Parole in Fuga", "categoria": "Party", "giorno": "Sabato", "partite": 3, "giocatori": 16, "minuti": 57, "somma_voti": 15}, {"nome": "Pesca la Volpe", "categoria": "Bambini", "giorno": "Domenica", "partite": 7, "giocatori": 34, "minuti": 115, "somma_voti": 32}, {"nome": "Pesca la Volpe", "categoria": "Bambini", "giorno": "Sabato", "partite": 8, "giocatori": 29, "minuti": 115, "somma_voti": 36}, {"nome": "Regno di Sale", "categoria": "Strategia", "giorno": "Domenica", "partite": 4, "giocatori": 12, "minuti": 277, "somma_voti": 17}, {"nome": "Regno di Sale", "categoria": "Strategia", "giorno": "Sabato", "partite": 5, "giocatori": 17, "minuti": 403, "somma_voti": 20}, {"nome": "Torri di Carta", "categoria": "Famiglia", "giorno": "Domenica", "partite": 16, "giocatori": 62, "minuti": 326, "somma_voti": 67}, {"nome": "Torri di Carta", "categoria": "Famiglia", "giorno": "Sabato", "partite": 8, "giocatori": 34, "minuti": 158, "somma_voti": 33}, {"nome": "Ultimo Treno", "categoria": "Cooperativo", "giorno": "Domenica", "partite": 8, "giocatori": 40, "minuti": 284, "somma_voti": 29}, {"nome": "Ultimo Treno", "categoria": "Cooperativo", "giorno": "Sabato", "partite": 5, "giocatori": 19, "minuti": 172, "somma_voti": 18}], "per_ora": [{"giorno": "Domenica", "ora": 10, "partite": 4, "giocatori": 18}, {"giorno": "Domenica", "ora": 11, "partite": 8, "giocatori": 27}, {"giorno": "Domenica", "ora": 12, "partite": 7, "giocatori": 25}, {"giorno": "Domenica", "ora": 13, "partite": 4, "giocatori": 15}, {"giorno": "Domenica", "ora": 14, "partite": 7, "giocatori": 31}, {"giorno": "Domenica", "ora": 15, "partite": 12, "giocatori": 53}, {"giorno": "Domenica", "ora": 16, "partite": 11, "giocatori": 48}, {"giorno": "Domenica", "ora": 17, "partite": 8, "giocatori": 34}, {"giorno": "Domenica", "ora": 18, "partite": 5, "giocatori": 18}, {"giorno": "Sabato", "ora": 10, "partite": 3, "giocatori": 17}, {"giorno": "Sabato", "ora": 11, "partite": 5, "giocatori": 17}, {"giorno": "Sabato", "ora": 12, "partite": 5, "giocatori": 17}, {"giorno": "Sabato", "ora": 13, "partite": 3, "giocatori": 14}, {"giorno": "Sabato", "ora": 14, "partite": 7, "giocatori": 35}, {"giorno": "Sabato", "ora": 15, "partite": 9, "giocatori": 35}, {"giorno": "Sabato", "ora": 16, "partite": 9, "giocatori": 34}, {"giorno": "Sabato", "ora": 17, "partite": 9, "giocatori": 35}, {"giorno": "Sabato", "ora": 18, "partite": 4, "giocatori": 17}]};
+const DATI = {"per_gioco": [{"nome": "Codice Nebbia", "categoria": "Cooperativo", "giorno": "Domenica", "partite": 7, "giocatori": 29, "minuti": 303, "somma_voti": 33}, {"nome": "Codice Nebbia", "categoria": "Cooperativo", "giorno": "Sabato", "partite": 9, "giocatori": 36, "minuti": 324, "somma_voti": 40}, {"nome": "Draghi in Cucina", "categoria": "Famiglia", "giorno": "Domenica", "partite": 5, "giocatori": 23, "minuti": 161, "somma_voti": 20}, {"nome": "Draghi in Cucina", "categoria": "Famiglia", "giorno": "Sabato", "partite": 13, "giocatori": 59, "minuti": 381, "somma_voti": 55}, {"nome": "Il Mercante Distratto", "categoria": "Strategia", "giorno": "Domenica", "partite": 9, "giocatori": 34, "minuti": 439, "somma_voti": 39}, {"nome": "Il Mercante Distratto", "categoria": "Strategia", "giorno": "Sabato", "partite": 3, "giocatori": 11, "minuti": 156, "somma_voti": 11}, {"nome": "Parole in Fuga", "categoria": "Party", "giorno": "Domenica", "partite": 10, "giocatori": 35, "minuti": 207, "somma_voti": 44}, {"nome": "Parole in Fuga", "categoria": "Party", "giorno": "Sabato", "partite": 3, "giocatori": 16, "minuti": 57, "somma_voti": 15}, {"nome": "Pesca la Volpe", "categoria": "Bambini", "giorno": "Domenica", "partite": 7, "giocatori": 34, "minuti": 115, "somma_voti": 32}, {"nome": "Pesca la Volpe", "categoria": "Bambini", "giorno": "Sabato", "partite": 8, "giocatori": 29, "minuti": 115, "somma_voti": 36}, {"nome": "Regno di Sale", "categoria": "Strategia", "giorno": "Domenica", "partite": 4, "giocatori": 12, "minuti": 277, "somma_voti": 17}, {"nome": "Regno di Sale", "categoria": "Strategia", "giorno": "Sabato", "partite": 5, "giocatori": 17, "minuti": 403, "somma_voti": 20}, {"nome": "Torri di Carta", "categoria": "Famiglia", "giorno": "Domenica", "partite": 16, "giocatori": 62, "minuti": 326, "somma_voti": 67}, {"nome": "Torri di Carta", "categoria": "Famiglia", "giorno": "Sabato", "partite": 8, "giocatori": 34, "minuti": 158, "somma_voti": 33}, {"nome": "Ultimo Treno", "categoria": "Cooperativo", "giorno": "Domenica", "partite": 8, "giocatori": 40, "minuti": 284, "somma_voti": 29}, {"nome": "Ultimo Treno", "categoria": "Cooperativo", "giorno": "Sabato", "partite": 5, "giocatori": 19, "minuti": 172, "somma_voti": 18}], "per_ora": [{"giorno": "Domenica", "ora": 10, "partite": 4, "giocatori": 18}, {"giorno": "Domenica", "ora": 11, "partite": 8, "giocatori": 27}, {"giorno": "Domenica", "ora": 12, "partite": 7, "giocatori": 25}, {"giorno": "Domenica", "ora": 13, "partite": 4, "giocatori": 15}, {"giorno": "Domenica", "ora": 14, "partite": 7, "giocatori": 31}, {"giorno": "Domenica", "ora": 15, "partite": 12, "giocatori": 53}, {"giorno": "Domenica", "ora": 16, "partite": 11, "giocatori": 48}, {"giorno": "Domenica", "ora": 17, "partite": 8, "giocatori": 34}, {"giorno": "Domenica", "ora": 18, "partite": 5, "giocatori": 18}, {"giorno": "Sabato", "ora": 10, "partite": 3, "giocatori": 17}, {"giorno": "Sabato", "ora": 11, "partite": 5, "giocatori": 17}, {"giorno": "Sabato", "ora": 12, "partite": 5, "giocatori": 17}, {"giorno": "Sabato", "ora": 13, "partite": 3, "giocatori": 14}, {"giorno": "Sabato", "ora": 14, "partite": 7, "giocatori": 35}, {"giorno": "Sabato", "ora": 15, "partite": 9, "giocatori": 35}, {"giorno": "Sabato", "ora": 16, "partite": 9, "giocatori": 34}, {"giorno": "Sabato", "ora": 17, "partite": 9, "giocatori": 35}, {"giorno": "Sabato", "ora": 18, "partite": 4, "giocatori": 17}]};
 const $ = (id) => document.getElementById(id);
 const n = (v, cifre = 0) => v.toLocaleString("it-IT", { minimumFractionDigits: cifre, maximumFractionDigits: cifre });
 
@@ -76,28 +70,16 @@ function disegna() {
 
   const maxG = giochi[0].partite;
   $("giochi").innerHTML = giochi.map((g) =>
-    `<div class="riga" tabindex="0" data-info="${g.nome}\n${g.partite} partite, ${g.giocatori} giocatori\nVoto medio ${n(g.somma_voti / g.partite, 1)}"><span>${g.nome}</span><div class="pista"><div class="barra" style="width:${g.partite / maxG * 100}%"></div>${g.partite}</div></div>`).join("");
+    `<div class="riga"><span>${g.nome}</span><div class="pista"><div class="barra" style="width:${g.partite / maxG * 100}%"></div>${g.partite}</div></div>`).join("");
 
   $("colonne").innerHTML = ore.map((o) =>
-    `<div class="colonna" tabindex="0" data-info="Ore ${o.ora}:00\n${o.partite} partite, ${o.giocatori} giocatori">${o.partite}<i style="height:${o.partite / punta.partite * 88}%"></i></div>`).join("");
+    `<div class="colonna">${o.partite}<i style="height:${o.partite / punta.partite * 88}%"></i></div>`).join("");
   $("ore").innerHTML = ore.map((o) => `<span>${o.ora}</span>`).join("");
 
   $("tabella").innerHTML = "<tr><th>Gioco</th><th>Categoria</th><th>Partite</th><th>Giocatori</th><th>Durata media</th><th>Voto medio</th></tr>" +
     giochi.map((g) => `<tr><td>${g.nome}</td><td>${g.categoria}</td><td>${g.partite}</td><td>${g.giocatori}</td><td>${n(g.minuti / g.partite)} min</td><td>${n(g.somma_voti / g.partite, 1)}</td></tr>`).join("");
 }
 
-function mostraInfo(el, x, y) {
-  $("info").hidden = !el;
-  if (!el) return;
-  $("info").textContent = el.dataset.info;
-  $("info").style.left = Math.min(x + 12, innerWidth - $("info").offsetWidth - 8) + "px";
-  $("info").style.top = Math.min(y + 12, innerHeight - $("info").offsetHeight - 8) + "px";
-}
-document.addEventListener("pointermove", (e) => mostraInfo(e.target.closest("[data-info]"), e.clientX, e.clientY));
-document.addEventListener("focusin", (e) => {
-  const el = e.target.closest("[data-info]"), r = e.target.getBoundingClientRect();
-  mostraInfo(el, r.left + r.width / 2, r.top);
-});
 $("giorno").addEventListener("change", disegna);
 disegna();
 </script>

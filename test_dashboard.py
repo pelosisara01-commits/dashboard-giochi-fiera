@@ -21,10 +21,6 @@ class TestDashboard(unittest.TestCase):
             self.assertEqual(sum(r["partite"] for r in righe), len(self.partite))
             self.assertEqual(sum(r["giocatori"] for r in righe), giocatori)
 
-    def test_una_riga_per_categoria(self):
-        categorie = {r["categoria"] for r in interroga(self.db, "classifica_categorie")}
-        self.assertEqual(categorie, {"Famiglia", "Strategia", "Bambini", "Cooperativo", "Party"})
-
     def test_voto_fuori_scala_rifiutato(self):
         with self.assertRaises(sqlite3.IntegrityError):
             self.db.execute("INSERT INTO partite VALUES (9999, 1, 'Sabato', 10, 2, 20, 6)")

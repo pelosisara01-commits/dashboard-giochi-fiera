@@ -6,9 +6,6 @@
 <title>Dashboard: giochi in fiera</title>
 <style>
   :root { color-scheme: light; --sfondo: #f4f5f7; --carta: #fff; --testo: #191919; --tenue: #666; --serie: #257de0; --linea: #e4e4e4; }
-  @media (prefers-color-scheme: dark) {
-    :root { color-scheme: dark; --sfondo: #101010; --carta: #191919; --testo: #efefef; --tenue: #9c9c9c; --serie: #338ced; --linea: #333; }
-  }
   * { box-sizing: border-box; }
   body { margin: 0; font: 15px/1.5 system-ui, sans-serif; background: var(--sfondo); color: var(--testo); }
   main { max-width: 1040px; margin: 0 auto; padding: 32px 20px; }
@@ -27,8 +24,6 @@
   .colonna { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
   .colonna i { width: 24px; max-width: 80%; background: var(--serie); border-radius: 4px 4px 0 0; }
   .ore { display: flex; } .ore span { flex: 1; text-align: center; color: var(--tenue); }
-  [data-info]:hover, [data-info]:focus-visible { background: color-mix(in srgb, var(--serie) 10%, transparent); outline: none; }
-  #info { position: fixed; pointer-events: none; background: var(--testo); color: var(--carta); padding: 6px 10px; border-radius: 6px; white-space: pre-line; font-size: 13px; }
   .scorri { overflow-x: auto; }
   table { width: 100%; border-collapse: collapse; } th, td { text-align: right; padding: 8px; border-bottom: 1px solid var(--linea); }
   th:first-child, td:first-child, th:nth-child(2), td:nth-child(2) { text-align: left; }
@@ -46,7 +41,6 @@
   </section>
   <section class="carta scorri"><h2>Dettaglio</h2><table id="tabella"></table></section>
 </main>
-<div id="info" hidden></div>
 <script>
 const DATI = /*DATI*/;
 const $ = (id) => document.getElementById(id);
@@ -76,28 +70,16 @@ function disegna() {
 
   const maxG = giochi[0].partite;
   $("giochi").innerHTML = giochi.map((g) =>
-    `<div class="riga" tabindex="0" data-info="${g.nome}\n${g.partite} partite, ${g.giocatori} giocatori\nVoto medio ${n(g.somma_voti / g.partite, 1)}"><span>${g.nome}</span><div class="pista"><div class="barra" style="width:${g.partite / maxG * 100}%"></div>${g.partite}</div></div>`).join("");
+    `<div class="riga"><span>${g.nome}</span><div class="pista"><div class="barra" style="width:${g.partite / maxG * 100}%"></div>${g.partite}</div></div>`).join("");
 
   $("colonne").innerHTML = ore.map((o) =>
-    `<div class="colonna" tabindex="0" data-info="Ore ${o.ora}:00\n${o.partite} partite, ${o.giocatori} giocatori">${o.partite}<i style="height:${o.partite / punta.partite * 88}%"></i></div>`).join("");
+    `<div class="colonna">${o.partite}<i style="height:${o.partite / punta.partite * 88}%"></i></div>`).join("");
   $("ore").innerHTML = ore.map((o) => `<span>${o.ora}</span>`).join("");
 
   $("tabella").innerHTML = "<tr><th>Gioco</th><th>Categoria</th><th>Partite</th><th>Giocatori</th><th>Durata media</th><th>Voto medio</th></tr>" +
     giochi.map((g) => `<tr><td>${g.nome}</td><td>${g.categoria}</td><td>${g.partite}</td><td>${g.giocatori}</td><td>${n(g.minuti / g.partite)} min</td><td>${n(g.somma_voti / g.partite, 1)}</td></tr>`).join("");
 }
 
-function mostraInfo(el, x, y) {
-  $("info").hidden = !el;
-  if (!el) return;
-  $("info").textContent = el.dataset.info;
-  $("info").style.left = Math.min(x + 12, innerWidth - $("info").offsetWidth - 8) + "px";
-  $("info").style.top = Math.min(y + 12, innerHeight - $("info").offsetHeight - 8) + "px";
-}
-document.addEventListener("pointermove", (e) => mostraInfo(e.target.closest("[data-info]"), e.clientX, e.clientY));
-document.addEventListener("focusin", (e) => {
-  const el = e.target.closest("[data-info]"), r = e.target.getBoundingClientRect();
-  mostraInfo(el, r.left + r.width / 2, r.top);
-});
 $("giorno").addEventListener("change", disegna);
 disegna();
 </script>
